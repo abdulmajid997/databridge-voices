@@ -5,8 +5,8 @@ source = (Path(__file__).parent / "check.py").read_text()
 exec(source[:source.index("def plain")])  # the voice, exactly as the checker uses it
 
 TRIES = [
-    ("phone", "Abeg help me charge my {}.", ["Fone"]),
-    ("mobile", "I don buy {} data today.", ["mobyle"]),
+    ("phone", "Abeg help me charge my {}.", ["fohn", "foh-n", "fo-wn", "fôn", "fawn", "foone"]),
+    ("mobile", "I don buy {} data today.", ["mo-byle", "mobyl", "mo-bayl", "mobael", "mo bile"]),
 ]
 for word, sentence, spellings in TRIES:
     for n, spelling in enumerate(spellings):
