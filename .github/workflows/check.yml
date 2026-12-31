@@ -2,7 +2,7 @@ name: Robot checker
 on:
   push:
     branches: [main]
-    paths: ['checker/**', '.github/workflows/check.yml']
+    paths: ['checker/check.py', 'checker/words.txt']
   workflow_dispatch:
 permissions:
   contents: write
