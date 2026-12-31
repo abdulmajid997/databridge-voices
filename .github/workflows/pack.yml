@@ -1,0 +1,22 @@
+name: Voice pack
+on:
+  push:
+    branches: [main]
+    paths: ['*.py', '.github/workflows/pack.yml']
+permissions:
+  contents: write
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install pocket-tts==4.0.1 tokenizers==0.23.2 soundfile huggingface_hub onnx onnxruntime==1.22.0
+      - run: python -u build_pack.py pack
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "pack-1" pack/* --title "Voice pack 1" --notes-file README.md --target "$GITHUB_SHA"
